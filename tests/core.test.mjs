@@ -28,7 +28,7 @@ test('canInjectIntoUrl accepts web pages and rejects browser-internal schemes', 
   for (const url of ['https://example.com', 'http://localhost:3000/a', 'https://mail.google.com/mail/u/0/#inbox', 'file:///C:/tmp/page.html', 'HTTP://EXAMPLE.COM']) {
     assert.equal(canInjectIntoUrl(url), true, url);
   }
-  for (const url of ['chrome://version', 'edge://settings', 'helium://extensions', 'chrome-extension://abc/popup.html', 'about:blank', 'data:text/html,hi', 'view-source:https://example.com', 'javascript:void(0)', 'ftp://example.com', '', null, undefined, 'not a url']) {
+  for (const url of ['chrome://version', 'brave://settings', 'moz-extension://abc/popup.html', 'chrome-extension://abc/popup.html', 'about:config', 'about:blank', 'data:text/html,hi', 'view-source:https://example.com', 'javascript:void(0)', 'ftp://example.com', '', null, undefined, 'not a url']) {
     assert.equal(canInjectIntoUrl(url), false, String(url));
   }
 });
@@ -68,7 +68,7 @@ const TABS = [
   { id: 1, title: 'Correo', alias: 'Correo', nativeTitle: 'Inbox (3) — Gmail', url: 'https://mail.google.com/mail/u/0/' },
   { id: 2, title: 'Quarterly Report Q4 — Docs', alias: null, nativeTitle: null, url: 'https://docs.google.com/document/d/abc' },
   { id: 3, title: 'Música para concentrarse', alias: 'Música para concentrarse', nativeTitle: '(2) Lo-fi beats to focus — Video', url: 'https://video.example.com/watch?v=1' },
-  { id: 4, title: 'Helium Start', alias: null, url: 'chrome-extension://abc/newtab.html' },
+  { id: 4, title: 'Browser Start', alias: null, url: 'chrome-extension://abc/newtab.html' },
 ];
 
 test('filterTabs searches alias, native title, title and URL', () => {

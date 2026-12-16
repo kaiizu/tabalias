@@ -1,8 +1,12 @@
-# Tabalias
+<p align="center">
+  <img src="icons/icon128.png" width="96" height="96" alt="Tabalias logo">
+</p>
 
-Rename tabs in Helium, Edge and any Chromium browser — by hand or with automatic rules. Aliases survive reloads and navigation, and the page's original title is kept so the panel can show it, search by it and restore it as soon as the alias is removed.
+<h1 align="center">Tabalias</h1>
 
-Tabalias is an independent project and is not affiliated with Helium, Microsoft Edge or Chromium. It requires Chromium 127 or newer (tested on Helium 159 and Edge 159).
+Rename tabs in **Chromium-based** and **Firefox-based** browsers — by hand or with automatic rules. Aliases survive reloads and navigation, and the page's original title is kept so the panel can show it, search by it and restore it as soon as the alias is removed.
+
+Tabalias is an independent project, not affiliated with the Chromium or Firefox projects. It requires Chromium 127+ in Chromium-based browsers and Firefox 142+ in Firefox-based browsers (MV3).
 
 ## Features
 
@@ -11,24 +15,36 @@ Tabalias is an independent project and is not affiliated with Helium, Microsoft 
 - **Automatic rules**: an advanced settings page where rules rename matching tabs by URL, domain or page title using contains, exact, starts with, ends with, wildcards (`*`, `?`) or regular expressions, with captures and template variables.
 - **Manual aliases always win**: typing a name by hand overrides rules on that tab. Removing the alias suppresses rules on that tab until it navigates or reloads.
 - **Light and dark theme**, following the system.
-- **Three languages**: Spanish (default), English and Portuguese (pt). The interface follows the browser UI language.
+- **Three languages**: Spanish (default), English and Portuguese. The interface follows the browser UI language.
 
 ## Install
 
-### Helium
+### Chromium-based browsers
 
-1. Open `helium://extensions`.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select this folder (`tabalias`).
+1. Open the browser's extensions page (for example `chrome://extensions`).
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select this folder (the repository root).
 4. Pin Tabalias to the toolbar (puzzle icon → pin).
 
-### Edge
+### Firefox-based browsers
 
-1. Open `edge://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select this folder.
+The repository root is the Chromium package. Build the Firefox (Gecko) copy first — Node 20+, no dependencies:
 
-After changing files, click **Reload** on the extensions page. Reloading clears the session aliases; saved rules stay. The default shortcut is `Alt+R` (`Cmd+Shift+E` on macOS); change it at `helium://extensions/shortcuts` or `edge://extensions/shortcuts`.
+```powershell
+npm run build:firefox
+```
+
+This writes `dist/firefox/` with a Firefox MV3 manifest: an event page with ES modules instead of a service worker, the `menus` permission, Gecko add-on settings, and no Chromium-only permissions.
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and pick `dist/firefox/manifest.json` (or a zip of that folder).
+3. For a persistent install, package and sign the folder through addons.mozilla.org or install it according to your browser's policy for unsigned add-ons:
+
+```powershell
+npx web-ext build --source-dir dist/firefox --artifacts-dir dist --overwrite-dest
+```
+
+After changing files, click **Reload** on the extensions page (Chromium-based) or reload the temporary add-on in `about:debugging` (Firefox-based). Reloading clears the session aliases; saved rules stay. The default shortcut is `Alt+R` (`Cmd+Shift+E` on macOS); change it in the browser's extension shortcut settings.
 
 ## Using the panel
 
@@ -59,7 +75,7 @@ Click the gear in the panel header (or open the extension's options) to reach th
 - **Examples**: when the list is empty, four templates (Gmail inbox, Google Docs, YouTube, GitHub) create ready-to-edit rules.
 - **Test rules**: enter a sample URL and page title to see which rule wins and what the resulting name would be, or why nothing matches. Test values are remembered in `localStorage`.
 - **⋯ menu**: export rules to JSON, import rules from a file, or delete all rules. Important actions (adding an example, deleting, importing, deleting all) can be undone from the toast at the bottom.
-- Changes are saved instantly to `chrome.storage.local` (`tabalias:rules`); the service worker applies them right away to open and new tabs.
+- Changes are saved instantly to `chrome.storage.local` (`tabalias:rules`); the background script applies them right away to open and new tabs.
 
 ### Rule fields
 
@@ -107,17 +123,17 @@ If the resulting name is empty after normalization (for example, a template cont
 
 - **Manual aliases win**: typing an alias by hand (in the panel or in an inline row editor) marks that tab as manual, and rules never overwrite it — not when rules are edited, added or paused.
 - **Removing an alias** (✕) suppresses automatic rules on that tab until it navigates or reloads. Page title changes (counters, SPAs) do not re-enable rules while suppressed; the next navigation or reload does. Typing a new manual alias clears the suppression.
-- **When rules run**: when a tab opens or navigates, when its original title loads or changes, when a discarded tab wakes up, when rules are saved or changed, and after the extension reloads. URL and domain rules apply early during load; title rules and templates using `{title}` wait for the title and re-evaluate when the page updates it.
+- **When rules run**: when a tab opens or navigates, when its original title loads or changes, when a suspended tab wakes up, when rules are saved or changed, and after the extension reloads. URL and domain rules apply early during load; title rules and templates using `{title}` wait for the title and re-evaluate when the page updates it.
 - **Pausing rules**: with the master switch off, rule-based aliases are removed from tabs; manual aliases stay. Re-enabling re-evaluates every tab.
 - **Invalid or empty results**: invalid regex rules are discarded; a matching rule that produces an empty alias falls through to the next rule.
 
 ## How it behaves
 
-- **Aliases belong to the tab**: a manual alias follows the tab across reloads, navigation and back/forward, and disappears when the tab closes. Aliases live in `chrome.storage.session`; rules live in `chrome.storage.local` and survive browser restarts and extension reloads.
+- **Aliases belong to the tab**: a manual alias follows the tab across reloads, navigation and back/forward, and disappears when the tab closes. Aliases live in `chrome.storage.session` (exposed as `browser.storage.session` in Firefox-based browsers); rules live in `chrome.storage.local` and survive browser restarts and extension reloads.
 - **Dynamic titles**: if a page rewrites its own title (Gmail, YouTube, counters, SPAs), Tabalias notices, remembers the new native title and re-applies the alias or re-evaluates rules. Clearing an alias restores the latest real title, not necessarily the initial one.
 - **Pages without `<title>`**: Tabalias waits until HTML parsing finishes before creating a provisional title and removes it when the alias is cleared, so no duplicate `<title>` elements are left behind. If the page adds its own title later, the provisional element is replaced by the real one.
-- **Discarded tabs**: rules and aliases can be stored for discarded tabs and are applied when they wake up. If the browser assigns a new tab id while discarding, the alias and suppression state migrate with it.
-- **Browser-internal pages** (`chrome://`, `edge://`, `helium://`, `about:`, extension stores, `file://` without permission): the native title cannot be changed. The alias is stored and shown in Tabalias with a warning in the status line.
+- **Suspended tabs**: rules and aliases can be stored for discarded tabs and are applied when they wake up. If the browser assigns a new tab id while discarding, the alias and suppression state migrate with it.
+- **Browser-internal pages** (`chrome://`, `brave://`, `about:`, `moz-extension://`, extension stores, `file://` without permission): the native title cannot be changed. The alias is stored and shown in Tabalias with a warning in the status line.
 - **Language**: the interface follows the browser UI language — Spanish, English or Portuguese; other languages fall back to Spanish.
 - **Theme**: light or dark following the system, including the settings page.
 
@@ -128,8 +144,8 @@ If the resulting name is empty after normalization (for example, a template cont
 | `tabs` | Read title, URL, favicon and state of tabs; open settings and activate tabs. |
 | `storage` | Keep session aliases (`session`) and rules (`local`). |
 | `scripting` + `<all_urls>` | Inject the title controller into pages and restore it after an extension reload. |
-| `contextMenus` | The *Rename this tab with Tabalias…* context-menu entry. |
-| `favicon` | Tab icons from the browser cache (`_favicon`). |
+| `contextMenus` (Chromium build) / `menus` (Firefox build) | The *Rename this tab with Tabalias…* context-menu entry. |
+| `favicon` (Chromium build only) | Tab icons from the browser cache (`_favicon`). The Firefox build uses the favicons exposed by the tabs API instead. |
 
 No analytics, no third-party requests and no remote content. Neither aliases nor rules leave the machine.
 
@@ -137,9 +153,11 @@ No analytics, no third-party requests and no remote content. Neither aliases nor
 
 | File | Purpose |
 | --- | --- |
-| `manifest.json` | MV3 manifest: permissions, action, shortcut, content script, service worker and `options_ui`. |
-| `background.js` | Alias table (`seq`, `aliases`, `suppressed`), rule evaluation, revisions, injection, tab events, context menu and `openPopup`. |
+| `manifest.json` | Chromium MV3 manifest: permissions, action, shortcut, content script, service worker and `options_ui`. |
+| `scripts/build-firefox.mjs` | Builds the Firefox (Gecko) MV3 package in `dist/firefox/` and converts the manifest. |
+| `background.js` | Alias table (`seq`, `aliases`, `suppressed`), rule evaluation, revisions, injection, tab events, context menu and `openPopup`. Runs as a service worker in Chromium and as an event page in Firefox. |
 | `content.js` | `document.title` controller: observes only `<title>` and `<head>` (never the whole DOM) and reports the page's original title. |
+| `lib/api.js` | Cross-browser API handle (`browser` in Firefox-based browsers, `chrome` in Chromium-based ones) and Gecko detection. |
 | `lib/core.js` | Pure tab helpers: normalization, filtering, URL checks, titles, revisions. |
 | `lib/rules.js` | Pure rule engine: normalization, wildcard/regex compilation, captures, template variables, priority and evaluation. |
 | `lib/protocol.js` | Message names and storage keys. |
@@ -153,14 +171,17 @@ No analytics, no third-party requests and no remote content. Neither aliases nor
 ## Development and testing
 
 ```powershell
-npm test   # Node 20+; no dependencies
+npm test                # Node 20+; no dependencies
+npm run build:firefox   # writes dist/firefox/
 ```
 
 - `tests/core.test.mjs`: normalization, search, URL detection, titles and revisions.
 - `tests/rules.test.mjs`: rule normalization and limits, match types, wildcards with captures and escapes, regular expressions, templates (`$0`…`$9`, `{title}`, `{host}`, `{url}`, `$$`), priority and invalid rules.
-- `tests/static.test.mjs`: manifest and referenced files, Chrome text limits, locale parity across `es`/`en`/`pt`, UI key coverage for both the panel and the settings page, and MV3 CSP compliance for both HTML pages.
+- `tests/static.test.mjs`: Chromium manifest and Firefox manifest conversion, referenced files, Chrome/Firefox text limits, locale parity across `es`/`en`/`pt`, UI key coverage for both the panel and the settings page, and MV3 CSP compliance for both HTML pages.
 
-End-to-end tests are run with Playwright against Helium 159 and Edge 159, using a fresh browser profile and the real action popup opened with `chrome.action.openPopup`: live rename, `Enter`/`Esc`, inline editing, search, reloads, navigation, SPAs, title-less pages, SVG titles, discarded tabs, browser-internal pages, light/dark themes, the complete settings page (create/edit/validation/reorder/delete with undo, master switch, live test panel, export/import/delete all) and rules integration with the panel (rule status, badges, manual override, suppression and reload). The suite covers 442 checks per browser; on Edge the programmatically reopened action popup can occasionally be dismissed when Windows moves focus away (test-environment quirk, not an extension bug). The interface was also checked in English (`--lang=en-US`) and Portuguese (`--lang=pt-BR`), and the settings layout at 900/600/480 px.
+End-to-end tests run with Playwright on Chromium 159 (442 checks: live rename, `Enter`/`Esc`, inline editing, search, reloads, navigation, SPAs, title-less pages, SVG titles, discarded tabs, browser-internal pages, light/dark themes, the complete settings page with create/edit/validation/reorder/delete/undo, master switch, live test panel, export/import/delete all, and rules integration with the panel). In one Chromium test environment, a programmatically reopened action popup can occasionally be dismissed when Windows moves focus away; this is a test-environment quirk, not an extension bug.
+
+Firefox-based support is verified with Selenium + geckodriver on Firefox 162 using the built Gecko package (37 checks): background messaging, content-script title control, automatic rules (contains, glob, regex, captures, priority), dynamic title updates, SPA `pushState`, alias reset with rule suppression and reload re-application, plus real popup and options page rendering. `web-ext lint` reports 0 errors and 0 warnings on the Firefox build. The interface was also checked in English (`--lang=en-US`), Portuguese (`--lang=pt-BR`) and at 900/600/480 px viewport widths.
 
 ## Credits
 

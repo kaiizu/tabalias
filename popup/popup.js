@@ -11,6 +11,7 @@ import {
   normalizeAlias,
 } from '../lib/core.js';
 import { MSG, OPTIONS_SEED_KEY } from '../lib/protocol.js';
+import { api, IS_GECKO } from '../lib/api.js';
 
 const $ = (id) => document.getElementById(id);
 const els = {};
@@ -37,11 +38,11 @@ const ui = {
 };
 
 function t(key, substitutions) {
-  return chrome.i18n.getMessage(key, substitutions) || key;
+  return api.i18n.getMessage(key, substitutions) || key;
 }
 
 function sendMessage(message) {
-  return chrome.runtime.sendMessage(message).catch((error) => ({
+  return api.runtime.sendMessage(message).catch((error) => ({
     ok: false,
     error: String(error?.message || error),
   }));
@@ -75,7 +76,7 @@ function aliasCount() {
 // ---------------------------------------------------------------------------
 
 function applyStaticText() {
-  document.documentElement.lang = chrome.i18n.getUILanguage() || 'es';
+  document.documentElement.lang = api.i18n.getUILanguage() || 'es';
   document.title = t('extShortName');
 
   for (const node of document.querySelectorAll('[data-i18n]')) {
@@ -118,11 +119,17 @@ function svgIcon(name, className = '') {
 }
 
 function faviconUrlFor(tab) {
+  const icon = tab?.favIconUrl || '';
+  if (IS_GECKO) {
+    // Firefox-based browsers do not have Chromium's _favicon endpoint; the
+    // tabs API already exposes a usable favicon URL when one is known.
+    if (/^(data:image\/|https?:\/\/|moz-extension:\/\/)/i.test(icon)) return icon;
+    return '';
+  }
   const url = tab?.url || '';
   if (/^(https?|file):/i.test(url)) {
-    return chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`);
+    return api.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`);
   }
-  const icon = tab?.favIconUrl || '';
   if (/^(data:image\/|https?:\/\/)/i.test(icon)) return icon;
   return '';
 }
@@ -674,7 +681,7 @@ function onRowMainClick(tabId) {
     focusHero();
     return;
   }
-  chrome.tabs.update(tabId, { active: true }).then(
+  api.tabs.update(tabId, { active: true }).then(
     () => window.close(),
     () => {},
   );
@@ -703,7 +710,7 @@ async function refresh({ initial = false } = {}) {
   const token = ++ui.refreshToken;
   let win;
   try {
-    win = await chrome.windows.getCurrent();
+    win = await api.windows.getCurrent();
   } catch {
     return;
   }
@@ -813,7 +820,7 @@ const KEY_LABEL_KEYS = {
 async function renderShortcutHint() {
   let shortcut = '';
   try {
-    const commands = await chrome.commands.getAll();
+    const commands = await api.commands.getAll();
     shortcut = commands.find((command) => command.name === '_execute_action')?.shortcut || '';
   } catch {
     shortcut = '';
@@ -851,7 +858,7 @@ async function openOptionsPage() {
   const tab = activeTab();
   if (tab) {
     try {
-      await chrome.storage.session.set({
+      await api.storage.session.set({
         [OPTIONS_SEED_KEY]: { url: tab.url || '', title: contextTitle(tab) },
       });
     } catch {
@@ -859,7 +866,7 @@ async function openOptionsPage() {
     }
   }
   try {
-    await chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html') });
+    await api.tabs.create({ url: api.runtime.getURL('options/options.html') });
     window.close();
   } catch (error) {
     console.warn('[Tabalias] openOptions:', error);
@@ -1005,35 +1012,35 @@ function bindEvents() {
 }
 
 function bindChromeEvents() {
-  chrome.tabs.onUpdated.addListener((_tabId, _changeInfo, tab) => {
+  api.tabs.onUpdated.addListener((_tabId, _changeInfo, tab) => {
     if (ui.windowId != null && tab?.windowId != null && tab.windowId !== ui.windowId) return;
     scheduleRefresh();
   });
-  chrome.tabs.onRemoved.addListener((_tabId, removeInfo) => {
+  api.tabs.onRemoved.addListener((_tabId, removeInfo) => {
     if (ui.windowId != null && removeInfo?.windowId != null && removeInfo.windowId !== ui.windowId) return;
     scheduleRefresh();
   });
-  chrome.tabs.onMoved.addListener((_tabId, moveInfo) => {
+  api.tabs.onMoved.addListener((_tabId, moveInfo) => {
     if (moveInfo?.windowId !== ui.windowId) return;
     scheduleRefresh();
   });
-  chrome.tabs.onActivated.addListener((activeInfo) => {
+  api.tabs.onActivated.addListener((activeInfo) => {
     if (activeInfo.windowId !== ui.windowId) return;
     scheduleRefresh(30);
   });
-  chrome.tabs.onAttached.addListener((_tabId, attachInfo) => {
+  api.tabs.onAttached.addListener((_tabId, attachInfo) => {
     if (attachInfo.newWindowId !== ui.windowId) return;
     scheduleRefresh();
   });
-  chrome.tabs.onDetached.addListener((_tabId, detachInfo) => {
+  api.tabs.onDetached.addListener((_tabId, detachInfo) => {
     if (detachInfo.oldWindowId !== ui.windowId) return;
     scheduleRefresh();
   });
-  chrome.tabs.onReplaced.addListener((_addedTabId, _removedTabId, replaceInfo) => {
+  api.tabs.onReplaced.addListener((_addedTabId, _removedTabId, replaceInfo) => {
     if (replaceInfo?.windowId !== ui.windowId) return;
     scheduleRefresh();
   });
-  chrome.runtime.onMessage.addListener((message) => {
+  api.runtime.onMessage.addListener((message) => {
     if (!message || message.type !== MSG.ALIAS_CHANGED) return;
     onAliasChanged(message);
   });

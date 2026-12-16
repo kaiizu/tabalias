@@ -6,7 +6,7 @@
     "message": "Tabalias"
   },
   "extDescription": {
-    "message": "Renombra pestañas a mano o con reglas automáticas por URL, dominio o título. Funciona en Helium, Edge y Chromium."
+    "message": "Renombra pestañas a mano o con reglas automáticas por URL, dominio o título. Funciona en navegadores basados en Chromium y Firefox."
   },
   "actionTitle": {
     "message": "Renombrar pestaña con Tabalias"

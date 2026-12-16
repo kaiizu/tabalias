@@ -6,7 +6,7 @@
     "message": "Tabalias"
   },
   "extDescription": {
-    "message": "Renomeie abas manualmente ou com regras automáticas por URL, domínio ou título. Funciona no Helium, Edge e Chromium."
+    "message": "Renomeie abas à mão ou com regras automáticas por URL, domínio ou título. Funciona em navegadores Chromium e Firefox."
   },
   "actionTitle": {
     "message": "Renomear aba com Tabalias"

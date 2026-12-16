@@ -1,11 +1,12 @@
 // Tabalias service worker.
 // Owns the alias table for the current browser session, evaluates automatic
-// rename rules stored in chrome.storage.local and keeps every renamed tab's
+// rename rules stored in api.storage.local and keeps every renamed tab's
 // content script in sync across reloads and navigations.
 
 import { ALIAS_MAX_LENGTH, canInjectIntoUrl, hostOf, nextRevision, normalizeAlias } from './lib/core.js';
 import { MSG, RULES_KEY, STORAGE_KEY } from './lib/protocol.js';
 import { compileRulesConfig, evaluateCompiledRules } from './lib/rules.js';
+import { api, IS_GECKO } from './lib/api.js';
 
 const MENU_ID = 'tabalias-rename';
 const CONTENT_SCRIPT = 'content.js';
@@ -44,7 +45,7 @@ function enqueueTab(tabId, task) {
 function loadState() {
   if (state) return Promise.resolve(state);
   if (!loadPromise) {
-    loadPromise = chrome.storage.session
+    loadPromise = api.storage.session
       .get(STORAGE_KEY)
       .then((stored) => {
         const raw = stored?.[STORAGE_KEY];
@@ -67,7 +68,7 @@ function persist() {
   for (const [tabId, entry] of Object.entries(state.aliases)) snapshot.aliases[tabId] = { ...entry };
   for (const [tabId, flag] of Object.entries(state.suppressed || {})) if (flag) snapshot.suppressed[tabId] = true;
   writeChain = writeChain
-    .then(() => chrome.storage.session.set({ [STORAGE_KEY]: snapshot }))
+    .then(() => api.storage.session.set({ [STORAGE_KEY]: snapshot }))
     .catch((error) => {
       console.warn('[Tabalias] No se pudo guardar el estado:', error);
     });
@@ -75,7 +76,7 @@ function persist() {
 }
 
 // ---------------------------------------------------------------------------
-// Rules (chrome.storage.local)
+// Rules (api.storage.local)
 // ---------------------------------------------------------------------------
 
 function applyRulesDocument(raw) {
@@ -87,7 +88,7 @@ function applyRulesDocument(raw) {
 function loadRules() {
   if (rulesState) return Promise.resolve(rulesState);
   if (!rulesLoadPromise) {
-    rulesLoadPromise = chrome.storage.local
+    rulesLoadPromise = api.storage.local
       .get(RULES_KEY)
       .then((stored) => {
         if (!rulesState) rulesState = compileRulesConfig(stored?.[RULES_KEY]);
@@ -107,7 +108,7 @@ function loadRules() {
 
 function broadcast(message) {
   try {
-    const pending = chrome.runtime.sendMessage(message);
+    const pending = api.runtime.sendMessage(message);
     if (pending && typeof pending.catch === 'function') pending.catch(() => {});
   } catch {
     // No popup listening; nothing to do.
@@ -179,7 +180,7 @@ function nativeTitleForEntry(previousEntry, tab, nextTitle) {
 // ---------------------------------------------------------------------------
 
 function sendApply(tabId, payload) {
-  return chrome.tabs.sendMessage(tabId, payload).then(
+  return api.tabs.sendMessage(tabId, payload).then(
     () => true,
     () => false,
   );
@@ -202,7 +203,7 @@ async function applyToTab(tab, st, entry) {
   if (!canInjectIntoUrl(tab.url || tab.pendingUrl || '')) return { applied: false, reason: 'restricted' };
 
   try {
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [CONTENT_SCRIPT] });
+    await api.scripting.executeScript({ target: { tabId: tab.id }, files: [CONTENT_SCRIPT] });
   } catch {
     return { applied: false, reason: 'blocked' };
   }
@@ -227,7 +228,7 @@ async function applyToTab(tab, st, entry) {
 async function evaluateTabLocked(tabId, hints = {}) {
   const st = await loadState();
   const rules = await loadRules();
-  const tab = await chrome.tabs.get(tabId).catch(() => null);
+  const tab = await api.tabs.get(tabId).catch(() => null);
   if (!tab) return { changed: false, entry: null };
 
   const entry = st.aliases[tabId];
@@ -316,19 +317,19 @@ async function evaluateTabLocked(tabId, hints = {}) {
 }
 
 async function applyRulesToAllTabs() {
-  const tabs = await chrome.tabs.query({}).catch(() => []);
+  const tabs = await api.tabs.query({}).catch(() => []);
   await Promise.all(tabs.map((tab) => enqueueTab(tab.id, () => evaluateTabLocked(tab.id, {}))));
 }
 
 /** Reapply manual aliases and evaluate rules on every open tab (install/startup). */
 async function syncAllTabs() {
-  const tabs = await chrome.tabs.query({}).catch(() => []);
+  const tabs = await api.tabs.query({}).catch(() => []);
   for (const tab of tabs) {
     await enqueueTab(tab.id, async () => {
       const st = await loadState();
       const entry = st.aliases[tab.id];
       if (entry && entrySource(entry) !== 'rule') {
-        const freshTab = await chrome.tabs.get(tab.id).catch(() => tab);
+        const freshTab = await api.tabs.get(tab.id).catch(() => tab);
         if (freshTab) await applyToTab(freshTab, st, entry);
       } else {
         await evaluateTabLocked(tab.id, {});
@@ -351,7 +352,7 @@ async function handleMessage(message, sender) {
       }
       return enqueueTab(tabId, async () => {
         const st = await loadState();
-        const tab = await chrome.tabs.get(tabId).catch(() => null);
+        const tab = await api.tabs.get(tabId).catch(() => null);
         if (!tab) return { title: null, rev: st.seq };
         // A new document means a new navigation: let rules try again.
         if (tab.status === 'loading' && clearSuppression(st, tabId)) await persist();
@@ -370,10 +371,10 @@ async function handleMessage(message, sender) {
       let tabs;
       try {
         tabs = Number.isFinite(windowId)
-          ? await chrome.tabs.query({ windowId })
-          : await chrome.tabs.query({ currentWindow: true });
+          ? await api.tabs.query({ windowId })
+          : await api.tabs.query({ currentWindow: true });
       } catch {
-        tabs = await chrome.tabs.query({ currentWindow: true });
+        tabs = await api.tabs.query({ currentWindow: true });
       }
       tabs.sort((a, b) => a.index - b.index);
       return { ok: true, tabs: tabs.map((tab) => toClientTab(tab, st)) };
@@ -384,7 +385,7 @@ async function handleMessage(message, sender) {
       if (!Number.isFinite(tabId)) return { ok: false, error: 'missing-tab' };
       return enqueueTab(tabId, async () => {
         const st = await loadState();
-        const tab = await chrome.tabs.get(tabId).catch(() => null);
+        const tab = await api.tabs.get(tabId).catch(() => null);
         if (!tab) return { ok: false, error: 'missing-tab' };
 
         const title = normalizeAlias(message.title, ALIAS_MAX_LENGTH);
@@ -438,23 +439,28 @@ async function handleMessage(message, sender) {
 }
 
 // ---------------------------------------------------------------------------
-// Chrome event wiring
+// Browser event wiring
 // ---------------------------------------------------------------------------
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  handleMessage(message, sender).then(
+api.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  const pending = handleMessage(message, sender);
+  if (IS_GECKO) {
+    // Firefox-style listener: return the promise directly.
+    return pending.catch((error) => ({ ok: false, error: String(error?.message || error) }));
+  }
+  pending.then(
     (response) => sendResponse(response),
     (error) => sendResponse({ ok: false, error: String(error?.message || error) }),
   );
   return true;
 });
 
-chrome.runtime.onInstalled.addListener(() => {
+api.runtime.onInstalled.addListener(() => {
   ensureMenus();
   void syncAllTabs();
 });
 
-chrome.runtime.onStartup.addListener(async () => {
+api.runtime.onStartup.addListener(async () => {
   // Tab ids are reassigned on every browser launch; never carry aliases over.
   state = { seq: 0, aliases: {}, suppressed: {} };
   loadPromise = Promise.resolve(state);
@@ -464,13 +470,13 @@ chrome.runtime.onStartup.addListener(async () => {
 });
 
 // Settings page writes rules to storage.local; react even if the worker was asleep.
-chrome.storage.onChanged.addListener((changes, areaName) => {
+api.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== 'local' || !Object.prototype.hasOwnProperty.call(changes, RULES_KEY)) return;
   applyRulesDocument(changes[RULES_KEY].newValue);
   void applyRulesToAllTabs();
 });
 
-chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+api.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   const navigation = typeof changeInfo.url === 'string' || changeInfo.status === 'loading';
   const titleChanged = typeof changeInfo.title === 'string';
   const completed = changeInfo.status === 'complete';
@@ -496,7 +502,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     }
 
     if (completed) {
-      const currentTab = await chrome.tabs.get(tabId).catch(() => null);
+      const currentTab = await api.tabs.get(tabId).catch(() => null);
       if (!currentTab) return;
       const entry = st.aliases[tabId];
       if (entry && entrySource(entry) !== 'rule') {
@@ -508,7 +514,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   });
 });
 
-chrome.tabs.onRemoved.addListener((tabId) => {
+api.tabs.onRemoved.addListener((tabId) => {
   void enqueueTab(tabId, async () => {
     const st = await loadState();
     const hadAlias = Boolean(st.aliases[tabId]);
@@ -519,7 +525,7 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   });
 });
 
-chrome.tabs.onReplaced.addListener((addedTabId, removedTabId) => {
+if (api.tabs.onReplaced) api.tabs.onReplaced.addListener((addedTabId, removedTabId) => {
   void enqueueTab(addedTabId, async () => {
     const st = await loadState();
     const oldEntry = st.aliases[removedTabId];
@@ -541,7 +547,7 @@ chrome.tabs.onReplaced.addListener((addedTabId, removedTabId) => {
     await persist();
     broadcastAlias(addedTabId, nextEntry, rev);
 
-    const tab = await chrome.tabs.get(addedTabId).catch(() => null);
+    const tab = await api.tabs.get(addedTabId).catch(() => null);
     if (tab) await applyToTab(tab, st, nextEntry);
   });
 });
@@ -550,24 +556,30 @@ chrome.tabs.onReplaced.addListener((addedTabId, removedTabId) => {
 // Context menu
 // ---------------------------------------------------------------------------
 
+// Firefox exposes the API as menus (contextMenus is an alias); Chromium only
+// has contextMenus.
+const menus = api.menus ?? api.contextMenus;
+
 function ensureMenus() {
-  chrome.contextMenus.removeAll(() => {
-    void chrome.runtime.lastError;
-    chrome.contextMenus.create(
+  if (!menus) return;
+  menus.removeAll(() => {
+    void api.runtime.lastError;
+    menus.create(
       {
         id: MENU_ID,
-        title: chrome.i18n.getMessage('contextMenuRename') || 'Renombrar esta pestaña con Tabalias…',
+        title: api.i18n.getMessage('contextMenuRename') || 'Renombrar esta pestaña con Tabalias…',
         contexts: ['page', 'action'],
       },
-      () => void chrome.runtime.lastError,
+      () => void api.runtime.lastError,
     );
   });
 }
 
-chrome.contextMenus.onClicked.addListener((info) => {
+menus?.onClicked.addListener((info) => {
   if (info.menuItemId !== MENU_ID) return;
+  if (typeof api.action?.openPopup !== 'function') return;
   try {
-    const pending = chrome.action.openPopup();
+    const pending = api.action.openPopup();
     if (pending && typeof pending.catch === 'function') {
       pending.catch((error) => console.warn('[Tabalias] openPopup:', error));
     }

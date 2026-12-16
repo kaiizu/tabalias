@@ -2,6 +2,7 @@
 
 import { hostOf } from '../lib/core.js';
 import { OPTIONS_SEED_KEY, RULES_KEY } from '../lib/protocol.js';
+import { api } from '../lib/api.js';
 import {
   RULE_LIMITS,
   compileRule,
@@ -62,7 +63,7 @@ const ui = {
 let ed = null; // references to the open editor controls
 
 function t(key, substitutions) {
-  return chrome.i18n.getMessage(key, substitutions) || key;
+  return api.i18n.getMessage(key, substitutions) || key;
 }
 
 function el(tag, className = '', text = null) {
@@ -93,7 +94,7 @@ function newRuleId() {
 // ---------------------------------------------------------------------------
 
 function applyStaticText() {
-  document.documentElement.lang = chrome.i18n.getUILanguage() || 'es';
+  document.documentElement.lang = api.i18n.getUILanguage() || 'es';
   document.title = t('optionsPageTitle');
 
   for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
@@ -108,7 +109,7 @@ function applyStaticText() {
 
 async function loadConfig() {
   try {
-    const stored = await chrome.storage.local.get(RULES_KEY);
+    const stored = await api.storage.local.get(RULES_KEY);
     return normalizeRulesConfig(stored?.[RULES_KEY]);
   } catch {
     return normalizeRulesConfig(null);
@@ -117,7 +118,7 @@ async function loadConfig() {
 
 async function persistConfig(config) {
   try {
-    await chrome.storage.local.set({ [RULES_KEY]: config });
+    await api.storage.local.set({ [RULES_KEY]: config });
     return true;
   } catch {
     return false;
@@ -126,9 +127,9 @@ async function persistConfig(config) {
 
 async function loadTestValues() {
   try {
-    const stored = await chrome.storage.session.get(OPTIONS_SEED_KEY);
+    const stored = await api.storage.session.get(OPTIONS_SEED_KEY);
     const seed = stored?.[OPTIONS_SEED_KEY];
-    await chrome.storage.session.remove(OPTIONS_SEED_KEY);
+    await api.storage.session.remove(OPTIONS_SEED_KEY);
     if (seed && typeof seed === 'object' && (typeof seed.url === 'string' || typeof seed.title === 'string')) {
       return { url: typeof seed.url === 'string' ? seed.url : '', title: typeof seed.title === 'string' ? seed.title : '' };
     }
@@ -995,7 +996,7 @@ function bindEvents() {
     }
   });
 
-  chrome.storage.onChanged.addListener(handleStorageChange);
+  api.storage.onChanged.addListener(handleStorageChange);
 }
 
 function cacheElements() {

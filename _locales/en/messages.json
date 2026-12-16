@@ -6,7 +6,7 @@
     "message": "Tabalias"
   },
   "extDescription": {
-    "message": "Rename browser tabs by hand or with automatic rules for URL, domain or title. Works in Helium, Edge and Chromium."
+    "message": "Rename browser tabs by hand or with automatic rules for URL, domain or title. Works in Chromium-based and Firefox-based browsers."
   },
   "actionTitle": {
     "message": "Rename tab with Tabalias"

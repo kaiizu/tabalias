@@ -13,6 +13,9 @@
   if (globalThis.__tabaliasContentLoaded) return;
   globalThis.__tabaliasContentLoaded = true;
 
+  const api = globalThis.browser ?? globalThis.chrome;
+  const isGecko = typeof api.runtime?.getBrowserInfo === 'function';
+
   const MSG_GET = 'tabalias:get-my-alias';
   const MSG_APPLY = 'tabalias:apply-title';
   const MSG_REPORT = 'tabalias:report-native-title';
@@ -41,7 +44,7 @@
       nativeReportTimer = null;
       if (!active || naturalTitle === null || naturalTitle === lastReportedNative) return;
       lastReportedNative = naturalTitle;
-      chrome.runtime.sendMessage({ type: MSG_REPORT, title: naturalTitle }).catch(() => {});
+      api.runtime.sendMessage({ type: MSG_REPORT, title: naturalTitle }).catch(() => {});
     }, REPORT_DELAY);
   }
 
@@ -249,15 +252,17 @@
     else clearAlias();
   }
 
-  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-    if (!message || message.type !== MSG_APPLY) return;
+  api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (!message || message.type !== MSG_APPLY) return undefined;
     applyState(message);
+    if (isGecko) return { ok: true };
     sendResponse({ ok: true });
+    return undefined;
   });
 
   document.addEventListener('readystatechange', () => {
     if (active) enforce();
   });
 
-  chrome.runtime.sendMessage({ type: MSG_GET }).then(applyState).catch(() => {});
+  api.runtime.sendMessage({ type: MSG_GET }).then(applyState).catch(() => {});
 })();

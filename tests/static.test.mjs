@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FIREFOX_GECKO_ID, toFirefoxManifest } from '../scripts/build-firefox.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -49,7 +50,7 @@ test('every file referenced by the manifest, popup and options page exists', () 
   assert.ok(exists('_locales/es/messages.json'));
   assert.ok(exists('_locales/en/messages.json'));
   assert.ok(exists('_locales/pt/messages.json'));
-  for (const extra of ['lib/core.js', 'lib/protocol.js', 'lib/rules.js', 'assets/icon.svg', 'assets/lucide-LICENSE.txt', 'fonts/instrument-sans-latin.woff2', 'fonts/OFL.txt', 'README.md']) {
+  for (const extra of ['lib/api.js', 'lib/core.js', 'lib/protocol.js', 'lib/rules.js', 'scripts/build-firefox.mjs', 'assets/icon.svg', 'assets/lucide-LICENSE.txt', 'fonts/instrument-sans-latin.woff2', 'fonts/OFL.txt', 'README.md']) {
     assert.ok(exists(extra), `missing ${extra}`);
   }
 
@@ -68,6 +69,23 @@ test('every file referenced by the manifest, popup and options page exists', () 
       assert.ok(exists(path.join(dir, match[1])), `${stylesheet} reference missing: ${match[1]}`);
     }
   }
+});
+
+test('Firefox build produces a Gecko MV3 manifest', () => {
+  const firefox = toFirefoxManifest(manifest);
+  assert.equal(firefox.manifest_version, 3);
+  assert.deepEqual(firefox.background, { scripts: ['background.js'], type: 'module' });
+  assert.ok(firefox.permissions.includes('menus'));
+  assert.ok(!firefox.permissions.includes('contextMenus'));
+  assert.ok(!firefox.permissions.includes('favicon'));
+  assert.equal('minimum_chrome_version' in firefox, false);
+  assert.equal(firefox.browser_specific_settings.gecko.id, FIREFOX_GECKO_ID);
+  assert.equal(firefox.browser_specific_settings.gecko.strict_min_version, '142.0');
+  assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, { required: ['none'] });
+  assert.deepEqual(firefox.content_scripts, manifest.content_scripts);
+  assert.deepEqual(firefox.action, manifest.action);
+  assert.deepEqual(firefox.options_ui, manifest.options_ui);
+  assert.equal(firefox.default_locale, 'es');
 });
 
 test('localized names and descriptions stay inside Chrome limits', () => {
