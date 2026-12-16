@@ -1,0 +1,479 @@
+{
+  "extName": {
+    "message": "Tabalias — Renombra pestañas"
+  },
+  "extShortName": {
+    "message": "Tabalias"
+  },
+  "extDescription": {
+    "message": "Renombra pestañas a mano o con reglas automáticas por URL, dominio o título. Funciona en Helium, Edge y Chromium."
+  },
+  "actionTitle": {
+    "message": "Renombrar pestaña con Tabalias"
+  },
+  "commandRename": {
+    "message": "Abrir el panel para renombrar la pestaña actual"
+  },
+  "contextMenuRename": {
+    "message": "Renombrar esta pestaña con Tabalias…"
+  },
+  "aliasCountOne": {
+    "message": "$1 alias"
+  },
+  "aliasCountMany": {
+    "message": "$1 alias"
+  },
+  "heroHeading": {
+    "message": "Pestaña actual"
+  },
+  "heroInputLabel": {
+    "message": "Alias de la pestaña actual"
+  },
+  "heroPlaceholderFallback": {
+    "message": "Escribe un nombre para esta pestaña"
+  },
+  "heroReset": {
+    "message": "Quitar alias"
+  },
+  "heroStatusHint": {
+    "message": "Sin alias: se muestra el título original."
+  },
+  "heroStatusOk": {
+    "message": "Visible en la barra. Se mantiene al recargar o navegar."
+  },
+  "heroStatusRestricted": {
+    "message": "Página interna del navegador: el alias solo se ve en Tabalias."
+  },
+  "heroStatusBlocked": {
+    "message": "Esta página no permite cambiar el título nativo; el alias se guarda igualmente."
+  },
+  "heroStatusLoading": {
+    "message": "Cargando la página: el alias se aplicará en cuanto esté lista."
+  },
+  "heroStatusDiscarded": {
+    "message": "Pestaña suspendida: el alias aparecerá al abrirla."
+  },
+  "heroStatusError": {
+    "message": "No se pudo guardar el alias. Inténtalo de nuevo."
+  },
+  "tabsHeading": {
+    "message": "Pestañas de esta ventana"
+  },
+  "tabsCountOne": {
+    "message": "1 pestaña"
+  },
+  "tabsCountMany": {
+    "message": "$1 pestañas"
+  },
+  "tabsCountFiltered": {
+    "message": "$1 de $2"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar pestaña"
+  },
+  "searchLabel": {
+    "message": "Buscar pestañas por nombre o dirección"
+  },
+  "searchClear": {
+    "message": "Borrar búsqueda"
+  },
+  "rowCurrent": {
+    "message": "Actual"
+  },
+  "rowEdit": {
+    "message": "Renombrar $1"
+  },
+  "rowReset": {
+    "message": "Quitar alias de $1"
+  },
+  "rowSwitch": {
+    "message": "Ir a $1"
+  },
+  "rowFocusCurrent": {
+    "message": "Editar el alias de la pestaña actual"
+  },
+  "rowInputLabel": {
+    "message": "Nuevo nombre para $1"
+  },
+  "rowAudible": {
+    "message": "Reproduciendo audio"
+  },
+  "untitledTab": {
+    "message": "Pestaña sin título"
+  },
+  "emptyNoTabs": {
+    "message": "No hay pestañas en esta ventana."
+  },
+  "emptyNoResults": {
+    "message": "Ninguna pestaña coincide con «$1»."
+  },
+  "emptyClearSearch": {
+    "message": "Borrar búsqueda"
+  },
+  "footerShortcutPrefix": {
+    "message": "Abre este panel con"
+  },
+  "footerNoShortcut": {
+    "message": "Sin atajo: asígnalo en las extensiones del navegador."
+  },
+  "keyShift": {
+    "message": "Mayús"
+  },
+  "keyAlt": {
+    "message": "Alt"
+  },
+  "keyCtrl": {
+    "message": "Ctrl"
+  },
+  "keyCmd": {
+    "message": "⌘"
+  },
+  "settingsTitle": {
+    "message": "Ajustes y reglas"
+  },
+  "heroStatusRule": {
+    "message": "Regla automática aplicada. Si escribes otro nombre, tu alias manual tendrá prioridad."
+  },
+  "heroStatusSuppressed": {
+    "message": "Sin alias: las reglas no se aplicarán en esta pestaña hasta que navegues o recargues."
+  },
+  "optionsPageTitle": {
+    "message": "Tabalias — Ajustes avanzados"
+  },
+  "optionsSubtitle": {
+    "message": "Ajustes avanzados"
+  },
+  "optionsSavedNote": {
+    "message": "Los cambios se guardan y se aplican al instante."
+  },
+  "optionsHeroTitleLead": {
+    "message": "Reglas"
+  },
+  "optionsHeroTitleMark": {
+    "message": "automáticas"
+  },
+  "optionsHeroLead": {
+    "message": "Renombra pestañas solas cuando su dirección, dominio o título coincide con lo que definas. Se aplican de arriba abajo y gana la primera coincidencia."
+  },
+  "optionsMasterLabel": {
+    "message": "Renombrar automáticamente"
+  },
+  "optionsMasterHint": {
+    "message": "Si lo desactivas, tus alias manuales siguen intactos."
+  },
+  "rulesSectionTitle": {
+    "message": "Tus reglas"
+  },
+  "ruleCountOne": {
+    "message": "$1 regla"
+  },
+  "ruleCountMany": {
+    "message": "$1 reglas"
+  },
+  "newRule": {
+    "message": "Nueva regla"
+  },
+  "moreActions": {
+    "message": "Más acciones"
+  },
+  "exportRules": {
+    "message": "Exportar reglas"
+  },
+  "importRules": {
+    "message": "Importar reglas"
+  },
+  "deleteAllRules": {
+    "message": "Eliminar todas las reglas"
+  },
+  "rulesPausedBanner": {
+    "message": "Las reglas automáticas están en pausa. Puedes seguir editándolas; se aplicarán al volver a activarlas."
+  },
+  "rulePaused": {
+    "message": "En pausa"
+  },
+  "targetUrl": {
+    "message": "Dirección (URL)"
+  },
+  "targetHost": {
+    "message": "Dominio"
+  },
+  "targetTitle": {
+    "message": "Título de la página"
+  },
+  "targetUrlShort": {
+    "message": "URL"
+  },
+  "targetHostShort": {
+    "message": "Dominio"
+  },
+  "targetTitleShort": {
+    "message": "Título"
+  },
+  "matchContains": {
+    "message": "Contiene"
+  },
+  "matchEquals": {
+    "message": "Coincide exactamente"
+  },
+  "matchStartsWith": {
+    "message": "Empieza por"
+  },
+  "matchEndsWith": {
+    "message": "Termina en"
+  },
+  "matchGlob": {
+    "message": "Comodines (*, ?)"
+  },
+  "matchRegex": {
+    "message": "Expresión regular"
+  },
+  "ruleCaseBadge": {
+    "message": "Distingue mayúsculas y minúsculas"
+  },
+  "ruleToggleLabel": {
+    "message": "Activar o desactivar regla $1"
+  },
+  "ruleMoveUp": {
+    "message": "Subir regla $1"
+  },
+  "ruleMoveDown": {
+    "message": "Bajar regla $1"
+  },
+  "ruleEdit": {
+    "message": "Editar regla $1"
+  },
+  "ruleDelete": {
+    "message": "Eliminar regla $1"
+  },
+  "emptyTitle": {
+    "message": "Todavía no hay reglas"
+  },
+  "emptyText": {
+    "message": "Crea una regla para que ciertas pestañas se renombren solas al abrirse, al navegar o cuando cambie el título de la página."
+  },
+  "emptyExamplesTitle": {
+    "message": "O empieza con un ejemplo"
+  },
+  "exampleGmailLabel": {
+    "message": "Correo de Gmail"
+  },
+  "exampleGmailAlias": {
+    "message": "Correo"
+  },
+  "exampleDocsLabel": {
+    "message": "Google Docs"
+  },
+  "exampleDocsAlias": {
+    "message": "Documentos"
+  },
+  "exampleYoutubeLabel": {
+    "message": "YouTube"
+  },
+  "exampleYoutubeAlias": {
+    "message": "YouTube"
+  },
+  "exampleGithubLabel": {
+    "message": "GitHub"
+  },
+  "exampleGithubAlias": {
+    "message": "GitHub"
+  },
+  "rulesFootNote": {
+    "message": "La primera regla activa que coincide gana. Los alias manuales tienen prioridad."
+  },
+  "editorNewTitle": {
+    "message": "Nueva regla"
+  },
+  "editorEditTitle": {
+    "message": "Editar regla"
+  },
+  "editorClose": {
+    "message": "Cerrar editor"
+  },
+  "fieldTarget": {
+    "message": "Buscar en"
+  },
+  "fieldMatch": {
+    "message": "Tipo de coincidencia"
+  },
+  "fieldPattern": {
+    "message": "Patrón"
+  },
+  "fieldAlias": {
+    "message": "Nombre resultante"
+  },
+  "fieldCase": {
+    "message": "Distinguir mayúsculas y minúsculas"
+  },
+  "patternHelpContains": {
+    "message": "Coincide si el texto contiene esta cadena, en cualquier posición."
+  },
+  "patternHelpEquals": {
+    "message": "Coincide solo si todo el texto es idéntico, de principio a fin."
+  },
+  "patternHelpStartsWith": {
+    "message": "Coincide si el texto empieza exactamente por esta cadena."
+  },
+  "patternHelpEndsWith": {
+    "message": "Coincide si el texto termina exactamente en esta cadena."
+  },
+  "patternHelpGlob": {
+    "message": "Usa * para cualquier texto y ? para un solo carácter. Cada * o ? se captura como $$1, $$2…"
+  },
+  "patternHelpRegex": {
+    "message": "Expresión regular de JavaScript. Usa ^ y $$ para todo el texto y grupos (…) para capturar con $$1, $$2…"
+  },
+  "patternPlaceholderUrl": {
+    "message": "p. ej. mail.google.com o *://*.github.com/*"
+  },
+  "patternPlaceholderHost": {
+    "message": "p. ej. github.com o *.google.com"
+  },
+  "patternPlaceholderTitle": {
+    "message": "p. ej. WhatsApp o (.*) — YouTube"
+  },
+  "aliasPlaceholder": {
+    "message": "p. ej. Correo"
+  },
+  "aliasHelp": {
+    "message": "Variables: {title}, {host}, {url} · capturas: $$0, $$1… · $$$ escribe un dólar."
+  },
+  "editorPreviewLabel": {
+    "message": "Vista previa con los datos de prueba"
+  },
+  "editorPreviewIncomplete": {
+    "message": "Completa el patrón y el nombre para ver la vista previa."
+  },
+  "editorPreviewNoMatch": {
+    "message": "Esta regla no coincide con los datos de prueba."
+  },
+  "editorPreviewResult": {
+    "message": "La pestaña se renombraría como"
+  },
+  "editorPreviewEmptyResult": {
+    "message": "El nombre resultante queda vacío con estos datos."
+  },
+  "editorSave": {
+    "message": "Guardar regla"
+  },
+  "editorSaveEdit": {
+    "message": "Guardar cambios"
+  },
+  "editorCancel": {
+    "message": "Cancelar"
+  },
+  "errorPatternRequired": {
+    "message": "Escribe un patrón."
+  },
+  "errorPatternTooLong": {
+    "message": "El patrón es demasiado largo (máximo 500 caracteres)."
+  },
+  "errorAliasRequired": {
+    "message": "Escribe el nombre que quieres mostrar."
+  },
+  "errorAliasTooLong": {
+    "message": "El nombre es demasiado largo (máximo 160 caracteres)."
+  },
+  "errorRegexInvalid": {
+    "message": "Expresión regular no válida: $1"
+  },
+  "errorTooManyRules": {
+    "message": "Has alcanzado el máximo de 200 reglas."
+  },
+  "errorSaveFailed": {
+    "message": "No se pudieron guardar los cambios. Inténtalo de nuevo."
+  },
+  "testTitle": {
+    "message": "Probar reglas"
+  },
+  "testLive": {
+    "message": "En vivo"
+  },
+  "testUrlLabel": {
+    "message": "Dirección (URL)"
+  },
+  "testTitleLabel": {
+    "message": "Título de la página"
+  },
+  "testUrlPlaceholder": {
+    "message": "https://mail.google.com/…"
+  },
+  "testTitlePlaceholder": {
+    "message": "Inbox (3) — Gmail"
+  },
+  "testResultLabel": {
+    "message": "Resultado"
+  },
+  "testResultAlias": {
+    "message": "Se renombraría como"
+  },
+  "testMatchedRule": {
+    "message": "Gana la regla $1"
+  },
+  "testNoMatch": {
+    "message": "Ninguna regla coincide: la pestaña conserva su título original."
+  },
+  "testDisabled": {
+    "message": "Las reglas automáticas están desactivadas."
+  },
+  "testNoRules": {
+    "message": "Aún no hay reglas activas que probar."
+  },
+  "syntaxTitle": {
+    "message": "Sintaxis rápida"
+  },
+  "syntaxOrder": {
+    "message": "Primero se aplica la regla activa que esté más arriba."
+  },
+  "syntaxGlob": {
+    "message": "cualquier texto y un solo carácter (solo en comodines)."
+  },
+  "syntaxCaptures": {
+    "message": "$$0 es el texto que coincide; $$1…$$9 son capturas de comodines o grupos (…)."
+  },
+  "syntaxTitleVar": {
+    "message": "título original de la página."
+  },
+  "syntaxVars": {
+    "message": "{host} es el dominio sin www y {url} la dirección completa."
+  },
+  "syntaxEscapes": {
+    "message": "En comodines, \\* y \\? son literales; $$$ escribe un dólar."
+  },
+  "optionsFooterNote": {
+    "message": "Los alias manuales tienen prioridad sobre las reglas. Al quitar un alias, las reglas esperan a la próxima navegación o recarga."
+  },
+  "toastRuleDeleted": {
+    "message": "Regla eliminada"
+  },
+  "toastAllDeleted": {
+    "message": "Todas las reglas eliminadas"
+  },
+  "toastImported": {
+    "message": "Reglas importadas ($1)"
+  },
+  "toastImportError": {
+    "message": "El archivo no contiene reglas válidas de Tabalias."
+  },
+  "toastReadError": {
+    "message": "No se pudo leer el archivo."
+  },
+  "toastExported": {
+    "message": "Reglas exportadas"
+  },
+  "toastExampleAdded": {
+    "message": "Ejemplo añadido"
+  },
+  "toastUndo": {
+    "message": "Deshacer"
+  },
+  "rowRuleBadge": {
+    "message": "Regla"
+  },
+  "rowRuleBadgeHint": {
+    "message": "Renombrada por una regla automática"
+  },
+  "exportFileName": {
+    "message": "tabalias-reglas.json"
+  }
+}

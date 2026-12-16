@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tabalias — Ajustes avanzados</title>
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+          <rect width="128" height="128" rx="30" fill="#D9F07C"/>
+          <path d="M32 34h41c3.4 0 6.7 1.4 9.1 3.8l20.1 20.1c2.4 2.4 3.8 5.7 3.8 9.1V94c0 7.7-6.3 14-14 14H32c-7.7 0-14-6.3-14-14V48c0-7.7 6.3-14 14-14Z" fill="#15392B"/>
+          <circle cx="79" cy="53" r="6.5" fill="#D9F07C"/>
+          <rect x="37" y="75" width="42" height="11" rx="5.5" fill="#D9F07C"/>
+        </svg>
+        <span class="brand-name">Tabalias</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-context" data-i18n="optionsSubtitle">Ajustes avanzados</span>
+      </div>
+      <div class="autosave-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+        <span data-i18n="optionsSavedNote">Los cambios se guardan y se aplican al instante.</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>
+          <span data-i18n="optionsHeroTitleLead">Reglas</span>
+          <span class="mark"><span data-i18n="optionsHeroTitleMark">automáticas</span></span>
+        </h1>
+        <p class="hero-lead" data-i18n="optionsHeroLead">Renombra pestañas solas cuando su dirección, dominio o título coincide con lo que definas. Se aplican de arriba abajo y gana la primera coincidencia.</p>
+      </div>
+      <div class="master-card" id="masterCard">
+        <div class="master-text">
+          <span class="master-label" id="masterLabel" data-i18n="optionsMasterLabel">Renombrar automáticamente</span>
+          <p class="master-hint" data-i18n="optionsMasterHint">Si lo desactivas, tus alias manuales siguen intactos.</p>
+        </div>
+        <button class="switch switch-lg" id="masterToggle" type="button" role="switch" aria-checked="true" aria-labelledby="masterLabel">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+    </section>
+
+    <main class="rulebook">
+      <section class="panel rules-panel" aria-labelledby="rulesTitle">
+        <header class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 id="rulesTitle" data-i18n="rulesSectionTitle">Tus reglas</h2>
+            <span class="count-pill" id="ruleCount">0 reglas</span>
+          </div>
+          <div class="panel-actions">
+            <div class="menu-wrap">
+              <button class="icon-btn" id="menuBtn" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-aria-label="moreActions" data-i18n-title="moreActions" aria-label="Más acciones" title="Más acciones">
+                <svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg>
+              </button>
+              <div class="menu" id="actionsMenu" role="menu" hidden>
+                <button class="menu-item" id="exportBtn" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                  <span data-i18n="exportRules">Exportar reglas</span>
+                </button>
+                <button class="menu-item" id="importBtn" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                  <span data-i18n="importRules">Importar reglas</span>
+                </button>
+                <span class="menu-sep" aria-hidden="true"></span>
+                <button class="menu-item menu-item-danger" id="deleteAllBtn" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+                  <span data-i18n="deleteAllRules">Eliminar todas las reglas</span>
+                </button>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="newRuleBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              <span data-i18n="newRule">Nueva regla</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="paused-banner" id="pausedBanner" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+          <span data-i18n="rulesPausedBanner">Las reglas automáticas están en pausa. Puedes seguir editándolas; se aplicarán al volver a activarlas.</span>
+        </div>
+
+        <div id="editorHost"></div>
+
+        <ul class="rule-list" id="ruleList"></ul>
+
+        <div class="empty-state" id="rulesEmpty" hidden>
+          <svg class="empty-mark" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+            <rect width="128" height="128" rx="30" fill="#D9F07C"/>
+            <path d="M32 34h41c3.4 0 6.7 1.4 9.1 3.8l20.1 20.1c2.4 2.4 3.8 5.7 3.8 9.1V94c0 7.7-6.3 14-14 14H32c-7.7 0-14-6.3-14-14V48c0-7.7 6.3-14 14-14Z" fill="#15392B"/>
+            <circle cx="79" cy="53" r="6.5" fill="#D9F07C"/>
+            <rect x="37" y="75" width="42" height="11" rx="5.5" fill="#D9F07C"/>
+          </svg>
+          <h3 data-i18n="emptyTitle">Todavía no hay reglas</h3>
+          <p class="empty-text" data-i18n="emptyText">Crea una regla para que ciertas pestañas se renombren solas al abrirse, al navegar o cuando cambie el título de la página.</p>
+          <button class="btn btn-primary" id="emptyNewBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span data-i18n="newRule">Nueva regla</span>
+          </button>
+          <div class="examples">
+            <span class="examples-title" data-i18n="emptyExamplesTitle">O empieza con un ejemplo</span>
+            <div class="example-grid" id="exampleGrid"></div>
+          </div>
+        </div>
+
+        <p class="rules-foot" data-i18n="rulesFootNote">La primera regla activa que coincide gana. Los alias manuales tienen prioridad.</p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel test-panel" aria-labelledby="testTitle">
+          <header class="panel-head">
+            <h2 id="testTitle" data-i18n="testTitle">Probar reglas</h2>
+            <span class="live-tag"><span class="live-dot" aria-hidden="true"></span><span data-i18n="testLive">En vivo</span></span>
+          </header>
+          <div class="field">
+            <label for="testUrl" data-i18n="testUrlLabel">Dirección (URL)</label>
+            <div class="input-wrap">
+              <svg class="icon input-icon" aria-hidden="true"><use href="#i-link"></use></svg>
+              <input id="testUrl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="testUrlPlaceholder" placeholder="https://mail.google.com/…">
+            </div>
+          </div>
+          <div class="field">
+            <label for="testTitleInput" data-i18n="testTitleLabel">Título de la página</label>
+            <div class="input-wrap">
+              <svg class="icon input-icon" aria-hidden="true"><use href="#i-type"></use></svg>
+              <input id="testTitleInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="testTitlePlaceholder" placeholder="Inbox (3) — Gmail">
+            </div>
+          </div>
+          <div class="test-result" id="testResult" data-state="idle" aria-live="polite"></div>
+        </section>
+
+        <section class="panel syntax-panel" aria-labelledby="syntaxTitle">
+          <h2 id="syntaxTitle" data-i18n="syntaxTitle">Sintaxis rápida</h2>
+          <p class="syntax-lead" data-i18n="syntaxOrder">Primero se aplica la regla activa que esté más arriba.</p>
+          <dl class="syntax-list">
+            <div>
+              <dt><code>*</code> <code>?</code></dt>
+              <dd data-i18n="syntaxGlob">cualquier texto y un solo carácter (solo en comodines).</dd>
+            </div>
+            <div>
+              <dt><code>$0</code> <code>$1</code>…</dt>
+              <dd data-i18n="syntaxCaptures">$0 es el texto que coincide; $1…$9 son capturas de comodines o grupos (…).</dd>
+            </div>
+            <div>
+              <dt><code>{title}</code></dt>
+              <dd data-i18n="syntaxTitleVar">título original de la página.</dd>
+            </div>
+            <div>
+              <dt><code>{host}</code> <code>{url}</code></dt>
+              <dd data-i18n="syntaxVars">{host} es el dominio sin www y {url} la dirección completa.</dd>
+            </div>
+            <div>
+              <dt><code>$$</code> <code>\*</code></dt>
+              <dd data-i18n="syntaxEscapes">En comodines, \* y \? son literales; $$ escribe un dólar.</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-foot">
+      <p data-i18n="optionsFooterNote">Los alias manuales tienen prioridad sobre las reglas. Al quitar un alias, las reglas esperan a la próxima navegación o recarga.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-msg" id="toastMsg"></span>
+    <button class="toast-action" id="toastAction" type="button" hidden></button>
+    <span class="toast-timer" id="toastTimer" aria-hidden="true"></span>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</body>
+</html>

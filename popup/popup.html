@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tabalias</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+        <rect width="128" height="128" rx="30" fill="#D9F07C"/>
+        <path d="M32 34h41c3.4 0 6.7 1.4 9.1 3.8l20.1 20.1c2.4 2.4 3.8 5.7 3.8 9.1V94c0 7.7-6.3 14-14 14H32c-7.7 0-14-6.3-14-14V48c0-7.7 6.3-14 14-14Z" fill="#15392B"/>
+        <circle cx="79" cy="53" r="6.5" fill="#D9F07C"/>
+        <rect x="37" y="75" width="42" height="11" rx="5.5" fill="#D9F07C"/>
+      </svg>
+      <span class="brand-name">Tabalias</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="alias-count" id="aliasCount" data-empty="true">0 alias</span>
+      <button class="top-icon-btn" id="openSettings" type="button" aria-label="Ajustes y reglas" title="Ajustes y reglas" data-i18n-aria-label="settingsTitle" data-i18n-title="settingsTitle">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-head">
+        <h2 class="section-title" id="heroHeading" data-i18n="heroHeading">Pestaña actual</h2>
+        <div class="hero-context" id="heroContext">
+          <span class="favicon favicon-sm" id="heroFavicon" aria-hidden="true"></span>
+          <span class="hero-native" id="heroNativeTitle"></span>
+        </div>
+      </div>
+      <div class="alias-field" id="aliasField">
+        <input class="alias-input" id="heroInput" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Escribe un nombre para esta pestaña" aria-label="Alias de la pestaña actual" aria-describedby="heroStatus">
+        <button class="field-reset" id="heroReset" type="button" hidden aria-label="Quitar alias" title="Quitar alias">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <p class="status" id="heroStatus" data-tone="hint" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text" id="heroStatusText">Sin alias: se muestra el título original.</span>
+      </p>
+    </section>
+
+    <section class="tabs" aria-labelledby="tabsHeading">
+      <div class="tabs-head">
+        <h2 class="section-title" id="tabsHeading" data-i18n="tabsHeading">Pestañas de esta ventana</h2>
+        <span class="tabs-count" id="tabsCount"></span>
+      </div>
+      <div class="search" id="searchBox">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input class="search-input" id="searchInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar pestaña" aria-label="Buscar pestañas por nombre o dirección">
+        <button class="search-clear" id="searchClear" type="button" hidden aria-label="Borrar búsqueda" title="Borrar búsqueda">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <ul class="tab-list" id="tabList" aria-label="Pestañas de esta ventana"></ul>
+      <div class="empty" id="emptyState" hidden>
+        <svg class="icon empty-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <p class="empty-text" id="emptyText"></p>
+        <button class="text-btn" id="emptyAction" type="button" hidden></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <div class="shortcut" id="shortcutHint"></div>
+  </footer>
+</body>
+</html>

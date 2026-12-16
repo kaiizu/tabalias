@@ -1,0 +1,479 @@
+{
+  "extName": {
+    "message": "Tabalias — Renomeie abas"
+  },
+  "extShortName": {
+    "message": "Tabalias"
+  },
+  "extDescription": {
+    "message": "Renomeie abas manualmente ou com regras automáticas por URL, domínio ou título. Funciona no Helium, Edge e Chromium."
+  },
+  "actionTitle": {
+    "message": "Renomear aba com Tabalias"
+  },
+  "commandRename": {
+    "message": "Abrir o painel para renomear a aba atual"
+  },
+  "contextMenuRename": {
+    "message": "Renomear esta aba com Tabalias…"
+  },
+  "aliasCountOne": {
+    "message": "$1 alias"
+  },
+  "aliasCountMany": {
+    "message": "$1 aliases"
+  },
+  "heroHeading": {
+    "message": "Aba atual"
+  },
+  "heroInputLabel": {
+    "message": "Alias da aba atual"
+  },
+  "heroPlaceholderFallback": {
+    "message": "Digite um nome para esta aba"
+  },
+  "heroReset": {
+    "message": "Remover alias"
+  },
+  "heroStatusHint": {
+    "message": "Sem alias: o título original é exibido."
+  },
+  "heroStatusOk": {
+    "message": "Visível na barra de abas. Mantém-se ao recarregar ou navegar."
+  },
+  "heroStatusRestricted": {
+    "message": "Página interna do navegador: o alias só aparece no Tabalias."
+  },
+  "heroStatusBlocked": {
+    "message": "Esta página não permite alterar o título nativo; o alias é salvo mesmo assim."
+  },
+  "heroStatusLoading": {
+    "message": "Carregando a página: o alias será aplicado assim que estiver pronta."
+  },
+  "heroStatusDiscarded": {
+    "message": "Aba suspensa: o alias aparecerá ao abri-la."
+  },
+  "heroStatusError": {
+    "message": "Não foi possível salvar o alias. Tente novamente."
+  },
+  "tabsHeading": {
+    "message": "Abas desta janela"
+  },
+  "tabsCountOne": {
+    "message": "1 aba"
+  },
+  "tabsCountMany": {
+    "message": "$1 abas"
+  },
+  "tabsCountFiltered": {
+    "message": "$1 de $2"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar aba"
+  },
+  "searchLabel": {
+    "message": "Buscar abas por nome ou endereço"
+  },
+  "searchClear": {
+    "message": "Limpar busca"
+  },
+  "rowCurrent": {
+    "message": "Atual"
+  },
+  "rowEdit": {
+    "message": "Renomear $1"
+  },
+  "rowReset": {
+    "message": "Remover alias de $1"
+  },
+  "rowSwitch": {
+    "message": "Ir para $1"
+  },
+  "rowFocusCurrent": {
+    "message": "Editar o alias da aba atual"
+  },
+  "rowInputLabel": {
+    "message": "Novo nome para $1"
+  },
+  "rowAudible": {
+    "message": "Reproduzindo áudio"
+  },
+  "untitledTab": {
+    "message": "Aba sem título"
+  },
+  "emptyNoTabs": {
+    "message": "Não há abas nesta janela."
+  },
+  "emptyNoResults": {
+    "message": "Nenhuma aba corresponde a “$1”."
+  },
+  "emptyClearSearch": {
+    "message": "Limpar busca"
+  },
+  "footerShortcutPrefix": {
+    "message": "Abra este painel com"
+  },
+  "footerNoShortcut": {
+    "message": "Sem atalho: defina um na página de extensões do navegador."
+  },
+  "keyShift": {
+    "message": "Shift"
+  },
+  "keyAlt": {
+    "message": "Alt"
+  },
+  "keyCtrl": {
+    "message": "Ctrl"
+  },
+  "keyCmd": {
+    "message": "⌘"
+  },
+  "settingsTitle": {
+    "message": "Configurações e regras"
+  },
+  "heroStatusRule": {
+    "message": "Regra automática aplicada. Se você digitar outro nome, seu alias manual terá prioridade."
+  },
+  "heroStatusSuppressed": {
+    "message": "Sem alias: as regras não serão aplicadas nesta aba até você navegar ou recarregar."
+  },
+  "optionsPageTitle": {
+    "message": "Tabalias — Configurações avançadas"
+  },
+  "optionsSubtitle": {
+    "message": "Configurações avançadas"
+  },
+  "optionsSavedNote": {
+    "message": "As alterações são salvas e aplicadas na hora."
+  },
+  "optionsHeroTitleLead": {
+    "message": "Regras"
+  },
+  "optionsHeroTitleMark": {
+    "message": "automáticas"
+  },
+  "optionsHeroLead": {
+    "message": "Renomeie abas automaticamente quando o endereço, domínio ou título corresponder ao que você definir. As regras são avaliadas de cima para baixo e a primeira correspondência vence."
+  },
+  "optionsMasterLabel": {
+    "message": "Renomear automaticamente"
+  },
+  "optionsMasterHint": {
+    "message": "Se desativar, seus aliases manuais continuam intactos."
+  },
+  "rulesSectionTitle": {
+    "message": "Suas regras"
+  },
+  "ruleCountOne": {
+    "message": "$1 regra"
+  },
+  "ruleCountMany": {
+    "message": "$1 regras"
+  },
+  "newRule": {
+    "message": "Nova regra"
+  },
+  "moreActions": {
+    "message": "Mais ações"
+  },
+  "exportRules": {
+    "message": "Exportar regras"
+  },
+  "importRules": {
+    "message": "Importar regras"
+  },
+  "deleteAllRules": {
+    "message": "Excluir todas as regras"
+  },
+  "rulesPausedBanner": {
+    "message": "As regras automáticas estão pausadas. Você pode continuar editando; elas serão aplicadas ao reativá-las."
+  },
+  "rulePaused": {
+    "message": "Pausada"
+  },
+  "targetUrl": {
+    "message": "Endereço (URL)"
+  },
+  "targetHost": {
+    "message": "Domínio"
+  },
+  "targetTitle": {
+    "message": "Título da página"
+  },
+  "targetUrlShort": {
+    "message": "URL"
+  },
+  "targetHostShort": {
+    "message": "Domínio"
+  },
+  "targetTitleShort": {
+    "message": "Título"
+  },
+  "matchContains": {
+    "message": "Contém"
+  },
+  "matchEquals": {
+    "message": "Correspondência exata"
+  },
+  "matchStartsWith": {
+    "message": "Começa com"
+  },
+  "matchEndsWith": {
+    "message": "Termina com"
+  },
+  "matchGlob": {
+    "message": "Curingas (*, ?)"
+  },
+  "matchRegex": {
+    "message": "Expressão regular"
+  },
+  "ruleCaseBadge": {
+    "message": "Diferencia maiúsculas de minúsculas"
+  },
+  "ruleToggleLabel": {
+    "message": "Ativar ou desativar regra $1"
+  },
+  "ruleMoveUp": {
+    "message": "Mover regra $1 para cima"
+  },
+  "ruleMoveDown": {
+    "message": "Mover regra $1 para baixo"
+  },
+  "ruleEdit": {
+    "message": "Editar regra $1"
+  },
+  "ruleDelete": {
+    "message": "Excluir regra $1"
+  },
+  "emptyTitle": {
+    "message": "Ainda não há regras"
+  },
+  "emptyText": {
+    "message": "Crie uma regra para que certas abas sejam renomeadas sozinhas ao abrir, ao navegar ou quando o título da página mudar."
+  },
+  "emptyExamplesTitle": {
+    "message": "Ou comece com um exemplo"
+  },
+  "exampleGmailLabel": {
+    "message": "E-mail do Gmail"
+  },
+  "exampleGmailAlias": {
+    "message": "E-mail"
+  },
+  "exampleDocsLabel": {
+    "message": "Google Docs"
+  },
+  "exampleDocsAlias": {
+    "message": "Documentos"
+  },
+  "exampleYoutubeLabel": {
+    "message": "YouTube"
+  },
+  "exampleYoutubeAlias": {
+    "message": "YouTube"
+  },
+  "exampleGithubLabel": {
+    "message": "GitHub"
+  },
+  "exampleGithubAlias": {
+    "message": "GitHub"
+  },
+  "rulesFootNote": {
+    "message": "A primeira regra ativa que corresponder vence. Aliases manuais têm prioridade."
+  },
+  "editorNewTitle": {
+    "message": "Nova regra"
+  },
+  "editorEditTitle": {
+    "message": "Editar regra"
+  },
+  "editorClose": {
+    "message": "Fechar editor"
+  },
+  "fieldTarget": {
+    "message": "Procurar em"
+  },
+  "fieldMatch": {
+    "message": "Tipo de correspondência"
+  },
+  "fieldPattern": {
+    "message": "Padrão"
+  },
+  "fieldAlias": {
+    "message": "Nome resultante"
+  },
+  "fieldCase": {
+    "message": "Diferenciar maiúsculas de minúsculas"
+  },
+  "patternHelpContains": {
+    "message": "Corresponde quando o texto contém esta sequência em qualquer posição."
+  },
+  "patternHelpEquals": {
+    "message": "Corresponde apenas quando todo o texto é idêntico, do início ao fim."
+  },
+  "patternHelpStartsWith": {
+    "message": "Corresponde quando o texto começa exatamente com esta sequência."
+  },
+  "patternHelpEndsWith": {
+    "message": "Corresponde quando o texto termina exatamente com esta sequência."
+  },
+  "patternHelpGlob": {
+    "message": "Use * para qualquer texto e ? para um único caractere. Cada * ou ? é capturado como $$1, $$2…"
+  },
+  "patternHelpRegex": {
+    "message": "Expressão regular de JavaScript. Use ^ e $$ para todo o texto e grupos (…) para capturar com $$1, $$2…"
+  },
+  "patternPlaceholderUrl": {
+    "message": "ex.: mail.google.com ou *://*.github.com/*"
+  },
+  "patternPlaceholderHost": {
+    "message": "ex.: github.com ou *.google.com"
+  },
+  "patternPlaceholderTitle": {
+    "message": "ex.: WhatsApp ou (.*) — YouTube"
+  },
+  "aliasPlaceholder": {
+    "message": "ex.: E-mail"
+  },
+  "aliasHelp": {
+    "message": "Variáveis: {title}, {host}, {url} · capturas: $$0, $$1… · $$$ escreve um sinal de dólar."
+  },
+  "editorPreviewLabel": {
+    "message": "Prévia com os dados de teste"
+  },
+  "editorPreviewIncomplete": {
+    "message": "Preencha o padrão e o nome para ver a prévia."
+  },
+  "editorPreviewNoMatch": {
+    "message": "Esta regra não corresponde aos dados de teste."
+  },
+  "editorPreviewResult": {
+    "message": "A aba seria renomeada para"
+  },
+  "editorPreviewEmptyResult": {
+    "message": "O nome resultante fica vazio com estes dados."
+  },
+  "editorSave": {
+    "message": "Salvar regra"
+  },
+  "editorSaveEdit": {
+    "message": "Salvar alterações"
+  },
+  "editorCancel": {
+    "message": "Cancelar"
+  },
+  "errorPatternRequired": {
+    "message": "Digite um padrão."
+  },
+  "errorPatternTooLong": {
+    "message": "O padrão é longo demais (máximo de 500 caracteres)."
+  },
+  "errorAliasRequired": {
+    "message": "Digite o nome que deseja exibir."
+  },
+  "errorAliasTooLong": {
+    "message": "O nome é longo demais (máximo de 160 caracteres)."
+  },
+  "errorRegexInvalid": {
+    "message": "Expressão regular inválida: $1"
+  },
+  "errorTooManyRules": {
+    "message": "Você atingiu o limite de 200 regras."
+  },
+  "errorSaveFailed": {
+    "message": "Não foi possível salvar as alterações. Tente novamente."
+  },
+  "testTitle": {
+    "message": "Testar regras"
+  },
+  "testLive": {
+    "message": "Ao vivo"
+  },
+  "testUrlLabel": {
+    "message": "Endereço (URL)"
+  },
+  "testTitleLabel": {
+    "message": "Título da página"
+  },
+  "testUrlPlaceholder": {
+    "message": "https://mail.google.com/…"
+  },
+  "testTitlePlaceholder": {
+    "message": "Inbox (3) — Gmail"
+  },
+  "testResultLabel": {
+    "message": "Resultado"
+  },
+  "testResultAlias": {
+    "message": "Seria renomeada para"
+  },
+  "testMatchedRule": {
+    "message": "Regra $1 vence"
+  },
+  "testNoMatch": {
+    "message": "Nenhuma regra corresponde: a aba mantém o título original."
+  },
+  "testDisabled": {
+    "message": "As regras automáticas estão desativadas."
+  },
+  "testNoRules": {
+    "message": "Ainda não há regras ativas para testar."
+  },
+  "syntaxTitle": {
+    "message": "Sintaxe rápida"
+  },
+  "syntaxOrder": {
+    "message": "A regra ativa que estiver mais acima é aplicada primeiro."
+  },
+  "syntaxGlob": {
+    "message": "qualquer texto e um único caractere (somente em curingas)."
+  },
+  "syntaxCaptures": {
+    "message": "$$0 é o texto correspondido; $$1…$$9 são capturas de curingas ou grupos (…)."
+  },
+  "syntaxTitleVar": {
+    "message": "título original da página."
+  },
+  "syntaxVars": {
+    "message": "{host} é o domínio sem www e {url} é o endereço completo."
+  },
+  "syntaxEscapes": {
+    "message": "Em curingas, \\* e \\? são literais; $$$ escreve um sinal de dólar."
+  },
+  "optionsFooterNote": {
+    "message": "Aliases manuais têm prioridade sobre as regras. Ao remover um alias, as regras aguardam a próxima navegação ou recarga."
+  },
+  "toastRuleDeleted": {
+    "message": "Regra excluída"
+  },
+  "toastAllDeleted": {
+    "message": "Todas as regras foram excluídas"
+  },
+  "toastImported": {
+    "message": "Regras importadas ($1)"
+  },
+  "toastImportError": {
+    "message": "O arquivo não contém regras válidas do Tabalias."
+  },
+  "toastReadError": {
+    "message": "Não foi possível ler o arquivo."
+  },
+  "toastExported": {
+    "message": "Regras exportadas"
+  },
+  "toastExampleAdded": {
+    "message": "Exemplo adicionado"
+  },
+  "toastUndo": {
+    "message": "Desfazer"
+  },
+  "rowRuleBadge": {
+    "message": "Regra"
+  },
+  "rowRuleBadgeHint": {
+    "message": "Renomeada por uma regra automática"
+  },
+  "exportFileName": {
+    "message": "tabalias-regras.json"
+  }
+}

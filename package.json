@@ -1,0 +1,10 @@
+{
+  "name": "tabalias",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Rename browser tabs with aliases that survive reloads and navigation (Helium, Edge, Chromium).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

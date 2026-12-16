@@ -1,0 +1,479 @@
+{
+  "extName": {
+    "message": "Tabalias — Rename tabs"
+  },
+  "extShortName": {
+    "message": "Tabalias"
+  },
+  "extDescription": {
+    "message": "Rename browser tabs by hand or with automatic rules for URL, domain or title. Works in Helium, Edge and Chromium."
+  },
+  "actionTitle": {
+    "message": "Rename tab with Tabalias"
+  },
+  "commandRename": {
+    "message": "Open the panel to rename the current tab"
+  },
+  "contextMenuRename": {
+    "message": "Rename this tab with Tabalias…"
+  },
+  "aliasCountOne": {
+    "message": "$1 alias"
+  },
+  "aliasCountMany": {
+    "message": "$1 aliases"
+  },
+  "heroHeading": {
+    "message": "Current tab"
+  },
+  "heroInputLabel": {
+    "message": "Alias for the current tab"
+  },
+  "heroPlaceholderFallback": {
+    "message": "Type a name for this tab"
+  },
+  "heroReset": {
+    "message": "Remove alias"
+  },
+  "heroStatusHint": {
+    "message": "No alias: the original title is shown."
+  },
+  "heroStatusOk": {
+    "message": "Shown in the tab strip. Survives reloads and navigation."
+  },
+  "heroStatusRestricted": {
+    "message": "Browser page: the alias is only shown in Tabalias."
+  },
+  "heroStatusBlocked": {
+    "message": "This page doesn't allow changing the native title; the alias is still saved."
+  },
+  "heroStatusLoading": {
+    "message": "Page loading: the alias will apply as soon as it's ready."
+  },
+  "heroStatusDiscarded": {
+    "message": "Tab suspended: the alias will appear when you open it."
+  },
+  "heroStatusError": {
+    "message": "Couldn't save the alias. Try again."
+  },
+  "tabsHeading": {
+    "message": "Tabs in this window"
+  },
+  "tabsCountOne": {
+    "message": "1 tab"
+  },
+  "tabsCountMany": {
+    "message": "$1 tabs"
+  },
+  "tabsCountFiltered": {
+    "message": "$1 of $2"
+  },
+  "searchPlaceholder": {
+    "message": "Search tabs"
+  },
+  "searchLabel": {
+    "message": "Search tabs by name or address"
+  },
+  "searchClear": {
+    "message": "Clear search"
+  },
+  "rowCurrent": {
+    "message": "Current"
+  },
+  "rowEdit": {
+    "message": "Rename $1"
+  },
+  "rowReset": {
+    "message": "Remove alias from $1"
+  },
+  "rowSwitch": {
+    "message": "Go to $1"
+  },
+  "rowFocusCurrent": {
+    "message": "Edit the current tab's alias"
+  },
+  "rowInputLabel": {
+    "message": "New name for $1"
+  },
+  "rowAudible": {
+    "message": "Playing audio"
+  },
+  "untitledTab": {
+    "message": "Untitled tab"
+  },
+  "emptyNoTabs": {
+    "message": "No tabs in this window."
+  },
+  "emptyNoResults": {
+    "message": "No tabs match “$1”."
+  },
+  "emptyClearSearch": {
+    "message": "Clear search"
+  },
+  "footerShortcutPrefix": {
+    "message": "Open this panel with"
+  },
+  "footerNoShortcut": {
+    "message": "No shortcut: set one on the browser's extensions page."
+  },
+  "keyShift": {
+    "message": "Shift"
+  },
+  "keyAlt": {
+    "message": "Alt"
+  },
+  "keyCtrl": {
+    "message": "Ctrl"
+  },
+  "keyCmd": {
+    "message": "⌘"
+  },
+  "settingsTitle": {
+    "message": "Settings & rules"
+  },
+  "heroStatusRule": {
+    "message": "Automatic rule applied. If you type another name, your manual alias takes priority."
+  },
+  "heroStatusSuppressed": {
+    "message": "No alias: rules won't apply to this tab until you navigate or reload."
+  },
+  "optionsPageTitle": {
+    "message": "Tabalias — Advanced settings"
+  },
+  "optionsSubtitle": {
+    "message": "Advanced settings"
+  },
+  "optionsSavedNote": {
+    "message": "Changes are saved and applied instantly."
+  },
+  "optionsHeroTitleLead": {
+    "message": "Automatic"
+  },
+  "optionsHeroTitleMark": {
+    "message": "rules"
+  },
+  "optionsHeroLead": {
+    "message": "Rename tabs automatically when their address, domain or title matches what you define. Rules run top to bottom and the first match wins."
+  },
+  "optionsMasterLabel": {
+    "message": "Rename automatically"
+  },
+  "optionsMasterHint": {
+    "message": "Turn it off and your manual aliases stay untouched."
+  },
+  "rulesSectionTitle": {
+    "message": "Your rules"
+  },
+  "ruleCountOne": {
+    "message": "$1 rule"
+  },
+  "ruleCountMany": {
+    "message": "$1 rules"
+  },
+  "newRule": {
+    "message": "New rule"
+  },
+  "moreActions": {
+    "message": "More actions"
+  },
+  "exportRules": {
+    "message": "Export rules"
+  },
+  "importRules": {
+    "message": "Import rules"
+  },
+  "deleteAllRules": {
+    "message": "Delete all rules"
+  },
+  "rulesPausedBanner": {
+    "message": "Automatic rules are paused. You can keep editing them; they'll apply when you turn them back on."
+  },
+  "rulePaused": {
+    "message": "Paused"
+  },
+  "targetUrl": {
+    "message": "Address (URL)"
+  },
+  "targetHost": {
+    "message": "Domain"
+  },
+  "targetTitle": {
+    "message": "Page title"
+  },
+  "targetUrlShort": {
+    "message": "URL"
+  },
+  "targetHostShort": {
+    "message": "Domain"
+  },
+  "targetTitleShort": {
+    "message": "Title"
+  },
+  "matchContains": {
+    "message": "Contains"
+  },
+  "matchEquals": {
+    "message": "Exact match"
+  },
+  "matchStartsWith": {
+    "message": "Starts with"
+  },
+  "matchEndsWith": {
+    "message": "Ends with"
+  },
+  "matchGlob": {
+    "message": "Wildcards (*, ?)"
+  },
+  "matchRegex": {
+    "message": "Regular expression"
+  },
+  "ruleCaseBadge": {
+    "message": "Case-sensitive"
+  },
+  "ruleToggleLabel": {
+    "message": "Enable or disable rule $1"
+  },
+  "ruleMoveUp": {
+    "message": "Move rule $1 up"
+  },
+  "ruleMoveDown": {
+    "message": "Move rule $1 down"
+  },
+  "ruleEdit": {
+    "message": "Edit rule $1"
+  },
+  "ruleDelete": {
+    "message": "Delete rule $1"
+  },
+  "emptyTitle": {
+    "message": "No rules yet"
+  },
+  "emptyText": {
+    "message": "Create a rule so matching tabs rename themselves when they open, navigate or their page title changes."
+  },
+  "emptyExamplesTitle": {
+    "message": "Or start from an example"
+  },
+  "exampleGmailLabel": {
+    "message": "Gmail inbox"
+  },
+  "exampleGmailAlias": {
+    "message": "Mail"
+  },
+  "exampleDocsLabel": {
+    "message": "Google Docs"
+  },
+  "exampleDocsAlias": {
+    "message": "Docs"
+  },
+  "exampleYoutubeLabel": {
+    "message": "YouTube"
+  },
+  "exampleYoutubeAlias": {
+    "message": "YouTube"
+  },
+  "exampleGithubLabel": {
+    "message": "GitHub"
+  },
+  "exampleGithubAlias": {
+    "message": "GitHub"
+  },
+  "rulesFootNote": {
+    "message": "The first matching active rule wins. Manual aliases take priority."
+  },
+  "editorNewTitle": {
+    "message": "New rule"
+  },
+  "editorEditTitle": {
+    "message": "Edit rule"
+  },
+  "editorClose": {
+    "message": "Close editor"
+  },
+  "fieldTarget": {
+    "message": "Look in"
+  },
+  "fieldMatch": {
+    "message": "Match type"
+  },
+  "fieldPattern": {
+    "message": "Pattern"
+  },
+  "fieldAlias": {
+    "message": "Resulting name"
+  },
+  "fieldCase": {
+    "message": "Case-sensitive"
+  },
+  "patternHelpContains": {
+    "message": "Matches when the text contains this string anywhere."
+  },
+  "patternHelpEquals": {
+    "message": "Matches only when the whole text is identical from start to end."
+  },
+  "patternHelpStartsWith": {
+    "message": "Matches when the text starts with this string."
+  },
+  "patternHelpEndsWith": {
+    "message": "Matches when the text ends with this string."
+  },
+  "patternHelpGlob": {
+    "message": "Use * for any text and ? for one character. Each * or ? becomes a capture: $$1, $$2…"
+  },
+  "patternHelpRegex": {
+    "message": "JavaScript regular expression. Use ^ and $$ for the whole text and groups (…) to capture with $$1, $$2…"
+  },
+  "patternPlaceholderUrl": {
+    "message": "e.g. mail.google.com or *://*.github.com/*"
+  },
+  "patternPlaceholderHost": {
+    "message": "e.g. github.com or *.google.com"
+  },
+  "patternPlaceholderTitle": {
+    "message": "e.g. WhatsApp or (.*) — YouTube"
+  },
+  "aliasPlaceholder": {
+    "message": "e.g. Mail"
+  },
+  "aliasHelp": {
+    "message": "Variables: {title}, {host}, {url} · captures: $$0, $$1… · $$$ writes a dollar sign."
+  },
+  "editorPreviewLabel": {
+    "message": "Preview with the test data"
+  },
+  "editorPreviewIncomplete": {
+    "message": "Fill in the pattern and name to see the preview."
+  },
+  "editorPreviewNoMatch": {
+    "message": "This rule doesn't match the test data."
+  },
+  "editorPreviewResult": {
+    "message": "The tab would be renamed to"
+  },
+  "editorPreviewEmptyResult": {
+    "message": "The resulting name is empty with this data."
+  },
+  "editorSave": {
+    "message": "Save rule"
+  },
+  "editorSaveEdit": {
+    "message": "Save changes"
+  },
+  "editorCancel": {
+    "message": "Cancel"
+  },
+  "errorPatternRequired": {
+    "message": "Enter a pattern."
+  },
+  "errorPatternTooLong": {
+    "message": "The pattern is too long (max 500 characters)."
+  },
+  "errorAliasRequired": {
+    "message": "Enter the name to show."
+  },
+  "errorAliasTooLong": {
+    "message": "The name is too long (max 160 characters)."
+  },
+  "errorRegexInvalid": {
+    "message": "Invalid regular expression: $1"
+  },
+  "errorTooManyRules": {
+    "message": "You've reached the limit of 200 rules."
+  },
+  "errorSaveFailed": {
+    "message": "Couldn't save your changes. Try again."
+  },
+  "testTitle": {
+    "message": "Test rules"
+  },
+  "testLive": {
+    "message": "Live"
+  },
+  "testUrlLabel": {
+    "message": "Address (URL)"
+  },
+  "testTitleLabel": {
+    "message": "Page title"
+  },
+  "testUrlPlaceholder": {
+    "message": "https://mail.google.com/…"
+  },
+  "testTitlePlaceholder": {
+    "message": "Inbox (3) — Gmail"
+  },
+  "testResultLabel": {
+    "message": "Result"
+  },
+  "testResultAlias": {
+    "message": "Would be renamed to"
+  },
+  "testMatchedRule": {
+    "message": "Rule $1 wins"
+  },
+  "testNoMatch": {
+    "message": "No rule matches: the tab keeps its original title."
+  },
+  "testDisabled": {
+    "message": "Automatic rules are turned off."
+  },
+  "testNoRules": {
+    "message": "No active rules to test yet."
+  },
+  "syntaxTitle": {
+    "message": "Quick syntax"
+  },
+  "syntaxOrder": {
+    "message": "Whichever matching active rule sits highest is applied first."
+  },
+  "syntaxGlob": {
+    "message": "any text and a single character (wildcards only)."
+  },
+  "syntaxCaptures": {
+    "message": "$$0 is the matched text; $$1…$$9 are wildcard captures or regex groups (…)."
+  },
+  "syntaxTitleVar": {
+    "message": "page's original title."
+  },
+  "syntaxVars": {
+    "message": "{host} is the domain without www and {url} the full address."
+  },
+  "syntaxEscapes": {
+    "message": "In wildcards, \\* and \\? are literal; $$$ writes a dollar sign."
+  },
+  "optionsFooterNote": {
+    "message": "Manual aliases take priority over rules. After removing an alias, rules wait for the next navigation or reload."
+  },
+  "toastRuleDeleted": {
+    "message": "Rule deleted"
+  },
+  "toastAllDeleted": {
+    "message": "All rules deleted"
+  },
+  "toastImported": {
+    "message": "Rules imported ($1)"
+  },
+  "toastImportError": {
+    "message": "The file doesn't contain valid Tabalias rules."
+  },
+  "toastReadError": {
+    "message": "Couldn't read the file."
+  },
+  "toastExported": {
+    "message": "Rules exported"
+  },
+  "toastExampleAdded": {
+    "message": "Example added"
+  },
+  "toastUndo": {
+    "message": "Undo"
+  },
+  "rowRuleBadge": {
+    "message": "Rule"
+  },
+  "rowRuleBadgeHint": {
+    "message": "Renamed by an automatic rule"
+  },
+  "exportFileName": {
+    "message": "tabalias-rules.json"
+  }
+}
